@@ -37,6 +37,16 @@ value = <Value>
   `Breadcrumbs`.
 - `value`: a point, or array of points, used as the argument for the chosen strategy.
 
+If you have a Cardano mainnet transaction ID, look for `Tx` under **Search Capabilities** in
+the [Chain.Love](https://cardano.chain.love/toolbox/explorers) Cardano explorer directory.
+Find the block containing the transaction. To replay that block over `N2N`, choose an earlier
+block on the same chain as the intersection. Use its absolute slot and hexadecimal block hash
+together in `value`. A block height and a transaction ID won't work as a point.
+
+If changing `Point` seems to have no effect, check the cursor. When `N2N` loads saved
+breadcrumbs, it uses those points first. For a one-off replay, run a separate configuration
+with a fresh cursor path and a separate sink so you preserve the original checkpoint.
+
 ## Examples
 
 Starting from a specific point:
